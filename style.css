@@ -1,0 +1,779 @@
+/* ==========================================================================
+   WIDYA PURWAKA - SEJARAH KERAJAAN INDONESIA
+   STYLE SHEET UTAMA (UTUH, RESPONSIF GADGET, & DIOPTIMALKAN TOTAL)
+   ========================================================================== */
+
+/* --- 1. RESET DAN DASAR HALAMAN --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fcf9f5;
+    background-image: radial-gradient(#e1d6c3 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- 2. SISTEM SPLASH SCREEN (LOADING ANIMASI) --- */
+.splash-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: url('DESAIN.JPG') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    perspective: 1500px;
+    transition: opacity 0.5s ease;
+}
+
+.splash-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+.splash-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    transition: all 0.5s ease;
+}
+
+.splash-logo {
+    width: 280px;
+    height: auto;
+    filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.3));
+}
+
+.splash-loading-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.splash-loading-bar .progress {
+    width: 0%;
+    height: 100%;
+    background-color: #8b0000;
+    animation: fillLoading 2s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+@keyframes fillLoading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Sayap Lipat Kertas Efek Page Fold */
+.paper-fold-left, .paper-fold-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: inherit;
+    z-index: 5;
+    display: none;
+    transform-origin: left center;
+}
+
+.paper-fold-right {
+    left: 50%;
+    transform-origin: right center;
+}
+
+.splash-container.fold-anim {
+    background: none;
+}
+
+.splash-container.fold-anim .splash-bg-overlay,
+.splash-container.fold-anim .splash-content {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.splash-container.fold-anim .paper-fold-left {
+    display: block;
+    animation: foldLeft 1s forwards ease-in-out;
+}
+
+.splash-container.fold-anim .paper-fold-right {
+    display: block;
+    animation: foldRight 1s forwards ease-in-out;
+}
+
+@keyframes foldLeft {
+    0% { transform: rotateY(0deg); opacity: 1; }
+    100% { transform: rotateY(-90deg); opacity: 0; filter: brightness(0.3); }
+}
+
+@keyframes foldRight {
+    0% { transform: rotateY(0deg); opacity: 1; }
+    100% { transform: rotateY(90deg); opacity: 0; filter: brightness(0.3); }
+}
+
+.app-hidden {
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+    transition: all 0.6s ease-out;
+}
+
+.app-visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* --- 3. HEADER BANNER UTAMA --- */
+.main-header {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background-color: #d2c5b4;
+    border-bottom: 2px solid #2c2c2c;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-slideshow-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.header-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: bannerSlideshow 12s infinite ease-in-out;
+}
+
+.header-slide:nth-child(1) { animation-delay: 0s; }
+.header-slide:nth-child(2) { animation-delay: 4s; }
+.header-slide:nth-child(3) { animation-delay: 8s; }
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+/* Navigasi Atas */
+.header-top-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    background: none;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 5px 0;
+    letter-spacing: 0.8px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #e5dac9;
+}
+
+.right-icons {
+    display: flex;
+    gap: 18px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(1px 1px 3px rgba(0,0,0,0.6));
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+    color: #e5dac9;
+    transform: scale(1.08);
+}
+
+/* Judul Banner */
+.header-center-title {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin: auto 0;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 6px;
+}
+
+.main-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #fcf9f5;
+    font-weight: 500;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes bannerSlideshow {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    33% { opacity: 1; }
+    41% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* --- 4. AREA KONTEN UTAMA & INPUT PENCARIAN --- */
+.main-content {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 25px 15px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.search-container {
+    margin-bottom: 20px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #2c2c2c;
+    border-radius: 4px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: 4px 4px 0px #2c2c2c;
+    outline: none;
+}
+
+/* --- 5. GRID KARTU KERAJAAN (BRUTALIST STYLE) --- */
+.kingdom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 5px 0;
+}
+
+.kingdom-card {
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #2c2c2c;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kingdom-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #2c2c2c;
+}
+
+/* Kotak Foto Anti-Gepeng di Beranda */
+.card-img-wrapper {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    border-bottom: 2px solid #2c2c2c;
+    background-color: #f5f5f5;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.kingdom-card:hover .card-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #2c2c2c;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card-info p {
+    font-size: 12.5px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* --- 6. ARTIKEL SEJARAH DETAIL (DIPERBAIKI UNTUK RESPONSIF FOTO) --- */
+.btn-back {
+    background: none;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #8c764d;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.article-container {
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    padding: 25px;
+    box-shadow: 4px 4px 0px #2c2c2c;
+    border-radius: 6px;
+}
+
+.article-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #2c2c2c;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+/* FIX FOTO KEGEDEAN: Mengunci lebar gambar agar pas di dalam garis border box */
+.article-container img, 
+.article-container > img {
+    width: 100%;
+    max-width: 100%;       /* Mencegah gambar keluar dari garis pinggir artikel */
+    height: auto;          /* Menjaga rasio foto asli agar tidak gepeng */
+    max-height: 380px;     /* Batasan tinggi proporsional */
+    object-fit: cover;     /* Memotong bagian foto secara rapi */
+    border: 2px solid #2c2c2c;
+    margin: 20px auto;
+    border-radius: 4px;
+    display: block;
+}
+
+.article-content-wrapper h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #2c2c2c;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    border-bottom: 2px dashed #c9bca7;
+    padding-bottom: 4px;
+}
+
+.article-content-wrapper p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+    text-align: justify;
+    margin-bottom: 14px;
+}
+
+.map-wrapper {
+    margin-top: 30px;
+    border-top: 2px solid #2c2c2c;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* FIX PETA RESPONSIF */
+.map-wrapper img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    border: 2px solid #2c2c2c;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* --- 7. DESAIN DOUBLE BOX (TAB PROJEK & TIM KELOMPOK) --- */
+.double-box-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.double-box-header .section-title {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #2c2c2c;
+    border: 2px solid #2c2c2c;
+    padding: 6px 20px;
+    background-color: #e5dac9;
+    box-shadow: 3px 3px 0px #2c2c2c;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.double-box-container {
+    background-color: #e5dac9;
+    border: 2px solid #2c2c2c;
+    padding: 4px;
+    margin-bottom: 30px;
+    box-shadow: 4px 4px 0px #2c2c2c;
+}
+
+.double-box-inner {
+    border: 2px solid #2c2c2c;
+    padding: 25px;
+    background-color: #e5dac9;
+}
+
+.double-box-inner h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #2c2c2c;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.double-box-inner p, .tech-list-custom li {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #333;
+}
+
+.tech-list-custom {
+    list-style-type: none;
+    padding: 0;
+}
+
+.tech-list-custom li {
+    margin-bottom: 12px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.tech-list-custom li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #8c764d;
+    font-weight: bold;
+}
+
+/* Grid Anggota Kelompok */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.member-card-double {
+    background-color: #e5dac9;
+    border: 2px solid #2c2c2c;
+    padding: 4px;
+    box-shadow: 4px 4px 0px #2c2c2c;
+}
+
+.member-inner-card {
+    border: 1px solid #2c2c2c;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    background-color: #e5dac9;
+}
+
+.member-photo-frame {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #2c2c2c;
+    margin-bottom: 12px;
+}
+
+.member-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: #2c2c2c;
+    font-weight: 700;
+    margin-bottom: 2px;
+    text-align: center;
+}
+
+.member-role {
+    font-size: 11px;
+    color: #8c764d;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.member-task {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #444;
+    text-align: center;
+}
+
+/* --- 8. PROFIL USER & JEJAK RIWAYAT --- */
+.profile-section {
+    display: flex;
+    justify-content: center;
+}
+
+.user-profile-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 4px 4px 0px #2c2c2c;
+    border-radius: 6px;
+}
+
+.dynamic-avatar-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #2c2c2c;
+    margin: 0 auto 12px auto;
+}
+
+.dynamic-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.display-username {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #2c2c2c;
+    margin-bottom: 12px;
+}
+
+.profile-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: -5px 0 20px 0;
+}
+
+.social-icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px solid #c9bca7;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-icon-link:hover {
+    transform: scale(1.1);
+    background-color: #fcf9f5;
+}
+
+.social-icon-link svg {
+    width: 16px;
+    height: 16px;
+    fill: #8c764d;
+}
+
+.btn-action {
+    background-color: #e5dac9;
+    border: 2px solid #2c2c2c;
+    padding: 8px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #2c2c2c;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #2c2c2c;
+    border-radius: 4px;
+}
+
+.btn-action:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #2c2c2c;
+}
+
+/* Form Edit Profil */
+.edit-profile-form {
+    display: none;
+    margin-top: 15px;
+    border-top: 2px dashed #c9bca7;
+    padding-top: 15px;
+}
+
+.edit-profile-form input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #2c2c2c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    margin-bottom: 10px;
+    outline: none;
+    border-radius: 4px;
+}
+
+.file-upload-label {
+    display: block;
+    border: 2px dashed #8c764d;
+    padding: 8px;
+    font-size: 12px;
+    color: #8c764d;
+    cursor: pointer;
+    margin-bottom: 12px;
+    background-color: #fcf9f5;
+}
+
+.history-container {
+    margin-top: 25px;
+    border-top: 2px solid #2c2c2c;
+    padding-top: 15px;
+    text-align: left;
+}
+
+.history-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: #2c2c2c;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.history-list li {
+    font-size: 12.5px;
+    color: #444;
+    padding: 5px 0;
+    border-bottom: 1px dashed #e1d6c3;
+}
+
+.history-list li.no-history {
+    color: #999;
+    font-style: italic;
+    border: none;
+}
+
+/* --- 9. FOOTER HALAMAN --- */
+.main-footer {
+    background-color: #2c2c2c;
+    color: #e5dac9;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 40px;
+    border-top: 4px solid #8c764d;
+}
+
+/* --- 10. MEDIA QUERIES (OPTIMASI RESPONSIF GADGET / HP) --- */
+@media (max-width: 768px) {
+    .main-header {
+        height: 380px;      /* Memperkecil tinggi banner di HP agar pas */
+        padding: 20px;
+    }
+
+    .main-title {
+        font-size: 34px;    /* Judul mengecil di layar HP */
+    }
+
+    .main-subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .left-nav {
+        gap: 15px;          /* Jarak navigasi merapat */
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .article-container {
+        padding: 15px;      /* Padding mengecil di layar kecil */
+    }
+
+    .article-container h2 {
+        font-size: 20px;
+    }
+    
+    .article-content-wrapper p {
+        font-size: 13px;
+        text-align: left;   /* Di HP lebih nyaman rata kiri daripada justify */
+    }
+}
